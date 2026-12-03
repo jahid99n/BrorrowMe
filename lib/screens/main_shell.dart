@@ -38,6 +38,11 @@ class BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Listen to app state so the highlighted tab always matches the open page.
+    return ListenableBuilder(listenable: app, builder: (context, _) => _bar());
+  }
+
+  Widget _bar() {
     Widget item(int i, IconData icon, IconData active, String label) {
       final sel = app.tab == i;
       return Expanded(

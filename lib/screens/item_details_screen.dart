@@ -134,6 +134,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.border))),
                 child: Row(children: [
                   Expanded(
+                    flex: 2,
                     child: OutlinedButton.icon(
                       onPressed: () {
                         app.openChat(item.ownerName, item.ownerAvatar, item);
@@ -141,11 +142,12 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             MaterialPageRoute(builder: (_) => ChatScreen(owner: item.ownerName)));
                       },
                       icon: const Icon(Icons.chat_bubble_outline, size: 18),
-                      label: const Text('Chat with owner'),
+                      label: const Text('Chat', maxLines: 1),
                     ),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
+                    flex: 3,
                     child: ElevatedButton(
                       onPressed: () => Navigator.push(
                         context,
@@ -155,7 +157,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               : BorrowRequestScreen(item: item),
                         ),
                       ),
-                      child: Text(item.forSale ? 'Buy now' : 'Request to borrow'),
+                      child: FittedBox(child: Text(item.forSale ? 'Buy now' : 'Request to borrow', maxLines: 1)),
                     ),
                   ),
                 ]),
